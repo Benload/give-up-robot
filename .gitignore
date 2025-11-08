@@ -1,0 +1,10 @@
+# macOS cruft
+.DS_Store
+
+# AI assistant metadata
+.claude/
+
+# Node / frontend dependencies
+node_modules/
+dist/
+.vite/
