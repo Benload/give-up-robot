@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,14 +7,17 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg-dark: #050019;
-      --bg-accent: #140632;
-      --card: rgba(16, 24, 40, 0.75);
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #e2e8f0;
+      --bg-primary: #04030a;
+      --bg-secondary: #0d0620;
+      --bg-glow: rgba(255, 47, 185, 0.25);
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #ff8e29;
+      --accent: #ff8a00;
       --accent-strong: #ff2fb9;
+      --border: rgba(255, 255, 255, 0.15);
+      --card: rgba(10, 14, 35, 0.82);
+      --game-width: 960px;
+      --game-height: 720px;
     }
 
     * {
@@ -24,155 +27,369 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, rgba(255, 47, 185, 0.12), transparent 45%),
-        radial-gradient(circle at 20% 20%, rgba(255, 142, 41, 0.2), transparent 30%),
-        linear-gradient(135deg, var(--bg-accent) 0%, var(--bg-dark) 55%, #030712 100%);
+      background:
+        radial-gradient(circle at 20% -10%, rgba(255, 142, 41, 0.25), transparent 45%),
+        radial-gradient(circle at 80% 0%, rgba(255, 47, 185, 0.2), transparent 35%),
+        linear-gradient(120deg, var(--bg-secondary), var(--bg-primary) 55%, #020205 90%);
       font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
       color: var(--text);
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      padding: 2rem 1.5rem 3rem;
+      padding: 2.5rem 1.5rem 4rem;
     }
 
-    .page {
-      width: min(1200px, 100%);
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: url('https://www.transparenttextures.com/patterns/black-linen.png');
+      opacity: 0.1;
+      pointer-events: none;
     }
 
-    header {
-      text-align: center;
+    .site-shell {
+      width: min(1300px, 100%);
+      position: relative;
+      z-index: 1;
+    }
+
+    header.hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
       margin-bottom: 2.5rem;
+      align-items: center;
     }
 
-    header h1 {
-      margin: 0 0 0.4rem;
-      font-size: clamp(2rem, 4vw, 3rem);
-      letter-spacing: 0.08em;
+    .eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
+      color: var(--accent-strong);
+      margin-bottom: 0.4rem;
     }
 
-    header p {
+    header.hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      margin: 0 0 0.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    header.hero p {
       margin: 0;
       color: var(--muted);
+      max-width: 32rem;
+      line-height: 1.5;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.85rem 1.8rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn.primary {
+      background: linear-gradient(120deg, var(--accent), var(--accent-strong));
+      border-color: transparent;
+      color: #050505;
+      box-shadow: 0 15px 35px rgba(255, 141, 0, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.4);
     }
 
     main {
       display: flex;
-      flex-wrap: wrap;
-      gap: 1.75rem;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .info-column {
-      flex: 1 1 260px;
-      max-width: 420px;
-      display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 2.5rem;
     }
 
-    .info-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 1.75rem;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 25px 80px rgba(3, 7, 18, 0.65);
+    .game-hero {
+      display: grid;
+      grid-template-columns: minmax(260px, 360px) minmax(var(--game-width), 1fr);
+      gap: 3rem;
+      align-items: center;
     }
 
-    .info-card h2 {
-      margin-top: 0;
-      font-size: 1.2rem;
-      letter-spacing: 0.08em;
+    .hero-copy h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.6rem;
       text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.75rem;
+    }
+
+    .stats {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+    }
+
+    .stats li {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 1rem;
+      border: 1px solid var(--border);
+    }
+
+    .stats span {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 700;
       color: var(--accent);
     }
 
-    .info-card ul {
-      list-style: none;
-      padding: 0;
-      margin: 1rem 0 0;
-    }
-
-    .info-card li {
-      margin-bottom: 0.75rem;
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
-    .game-shell {
-      display: flex;
-      justify-content: center;
-      align-items: center;
+    .game-stage {
+      justify-self: center;
     }
 
     .game-frame {
-      width: 640px;
-      height: 480px;
-      padding: 18px;
-      border-radius: 28px;
-      background: radial-gradient(circle at top left, rgba(255, 142, 41, 0.2), rgba(8, 11, 30, 0.95));
+      width: calc(var(--game-width) + 80px);
+      padding: 24px;
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 142, 41, 0.35), transparent 55%),
+        radial-gradient(circle at 85% 0%, rgba(255, 47, 185, 0.3), transparent 50%),
+        rgba(3, 7, 18, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow:
-        0 35px 70px rgba(3, 7, 18, 0.75),
-        inset 0 0 35px rgba(255, 47, 185, 0.1);
+        0 35px 70px rgba(3, 7, 18, 0.85),
+        inset 0 0 35px rgba(255, 47, 185, 0.15);
+    }
+
+    .frame-header {
       display: flex;
-      justify-content: center;
-      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .frame-inner {
+      width: var(--game-width);
+      height: var(--game-height);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #050505;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 4px,
+        rgba(255, 255, 255, 0.03) 7px
+      );
+      pointer-events: none;
+      mix-blend-mode: screen;
     }
 
     #game-container {
-      width: 640px;
-      height: 480px;
-      background: #050505;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      width: var(--game-width);
+      height: var(--game-height);
       display: flex;
       justify-content: center;
       align-items: center;
     }
 
     #game-container canvas {
-      width: 640px !important;
-      height: 480px !important;
+      width: var(--game-width) !important;
+      height: var(--game-height) !important;
       image-rendering: pixelated;
       display: block;
     }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      min-height: 220px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .feature-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      color: var(--text);
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1200px) {
+      .game-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        order: 2;
+      }
+
+      .game-stage {
+        order: 1;
+      }
+
+      .game-frame {
+        width: 100%;
+      }
+
+      .frame-inner,
+      #game-container {
+        transform: scale(0.85);
+        transform-origin: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 2rem 1rem 3rem;
+      }
+
+      .frame-inner,
+      #game-container {
+        transform: scale(0.7);
+      }
+    }
   </style>
-  <script type="module" crossorigin src="./assets/index-B0I7RZxI.js"></script>
+  <script type="module" crossorigin src="./assets/index-vZGr7GbW.js"></script>
 </head>
 <body>
-  <div class="page">
-    <header>
-      <h1>Give Up Robot</h1>
-      <p>La clásica aventura arcade reimaginada en Phaser 3</p>
+  <div class="site-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Remake no oficial</p>
+        <h1>Give Up Robot</h1>
+        <p>
+          La locura electro-neón de John Cooney vuelve con un port completo en Phaser 3.
+          El mismo framing de 320×240 de la versión Flash, pero ampliado para pantalla grande.
+        </p>
+      </div>
+      <div class="cta-group">
+        <button class="btn primary" type="button">Jugar ahora</button>
+        <a class="btn" href="#controles">Ver controles</a>
+      </div>
     </header>
 
     <main>
-      <section class="info-column">
-        <article class="info-card">
-          <h2>Controles</h2>
+      <section class="game-hero">
+        <div class="hero-copy">
+          <h2>El juego es el protagonista absoluto</h2>
+          <p>
+            La cámara fija reproduce exactamente el zoom original: siempre ves la misma acción sin importar
+            qué tan grande sea el nivel. Todo el enfoque está en dominar el gancho y sobrevivir al ritmo.
+          </p>
+          <ul class="stats">
+            <li>
+              <span>50</span>
+              Niveles clásicos
+            </li>
+            <li>
+              <span>11</span>
+              Retos en modo Hard
+            </li>
+            <li>
+              <span>320×240</span>
+              Marco original
+            </li>
+            <li>
+              <span>∞</span>
+              Intentos para no rendirse
+            </li>
+          </ul>
+        </div>
+
+        <div class="game-stage">
+          <div class="game-frame">
+            <div class="frame-header">
+              <span>Arcade Build</span>
+              <span>Escala nativa ×3</span>
+            </div>
+            <div class="frame-inner">
+              <div class="scanlines"></div>
+              <div id="game-container"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-grid" id="controles">
+        <article class="feature-card">
+          <h3>Controles</h3>
           <ul>
-            <li>Move: ← →</li>
-            <li>Jump: X / S / ↑</li>
-            <li>Hook: Z / A</li>
-            <li>Rope: ↑ ↓ para ajustar</li>
+            <li>Movimiento: ← / →</li>
+            <li>Salto: X, S o ↑ (mantén para salto largo)</li>
+            <li>Gancho: Z o A</li>
+            <li>Cuerda: ↑ / ↓ para ajustar la longitud</li>
             <li>Enter: avanzar menús</li>
           </ul>
         </article>
 
-        <article class="info-card">
-          <h2>Objetivo</h2>
-          <p>Navega cada nivel, esquiva trampas eléctricas y domina el gancho para alcanzar la meta sin rendirte.</p>
+        <article class="feature-card">
+          <h3>Progresión</h3>
+          <p>
+            Cada nivel escala en dificultad con plataformas móviles, sierras, bloques eléctricos e
+            interrupciones visuales inspiradas en la versión Flash de Adult Swim.
+          </p>
         </article>
-      </section>
 
-      <section class="game-shell">
-        <div class="game-frame">
-          <div id="game-container"></div>
-        </div>
+        <article class="feature-card">
+          <h3>Modo Hard</h3>
+          <p>
+            Desbloquea el modo difícil y prueba 11 mapas extra cargados de precisión quirúrgica, sin
+            alterar el campo de visión original.
+          </p>
+        </article>
       </section>
     </main>
   </div>
