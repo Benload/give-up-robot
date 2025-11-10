@@ -51,6 +51,9 @@ export default class Grapple extends Phaser.GameObjects.Sprite {
   }
 
   update(cursors) {
+    // Safety check: don't update if destroyed
+    if (!this.active || !this.scene) return;
+
     if (!this.hitWall) {
       // Move grapple
       if (this.goBack) {
@@ -62,6 +65,7 @@ export default class Grapple extends Phaser.GameObjects.Sprite {
         // Check if returned to player
         if (GameUtils.distance(this.x, this.y, this.player.x, this.player.y) < 10) {
           this.destroy();
+          return;
         }
       } else {
         // Move forward
@@ -75,6 +79,7 @@ export default class Grapple extends Phaser.GameObjects.Sprite {
       }
 
       // Check wall collision
+      if (!this.scene) return; // Safety check after potential destroy() call
       const collision = this.scene.checkCollision(this.x, this.y, 6, 6);
       if (collision && (collision.x >= 0 && collision.y >= 0 || collision.blockType === 'moving')) {
         this.setFrame(1);
@@ -83,10 +88,7 @@ export default class Grapple extends Phaser.GameObjects.Sprite {
         this.direction = GameUtils.angle(this.x, this.y, this.player.x, this.player.y);
         this.hitWall = true;
         this.wall = collision;
-
-        if (collision.grapple) {
-          collision.grapple = this;
-        }
+        collision.grapple = this;
 
         // Play sounds
         if (collision.blockType === 'saw') {
@@ -177,6 +179,8 @@ export default class Grapple extends Phaser.GameObjects.Sprite {
   }
 
   kill() {
+    if (!this.scene || !this.active) return;
+
     const color = this.hitWall ? 0x00ffff : 0xffff00;
 
     // Create particle trail
@@ -212,9 +216,9 @@ export default class Grapple extends Phaser.GameObjects.Sprite {
   }
 
   destroy(withParticles = true) {
-    if (!this.active) return;
+    if (!this.active || !this.scene) return;
 
-    if (withParticles) {
+    if (withParticles && this.scene) {
       const color = this.hitWall ? 0x00ffff : 0xffff00;
 
       // Create particles
@@ -224,7 +228,7 @@ export default class Grapple extends Phaser.GameObjects.Sprite {
       }
     }
 
-    if (this.hitWall) {
+    if (this.hitWall && this.scene) {
       this.scene.sound.play('snd_drop');
     }
 
@@ -233,7 +237,10 @@ export default class Grapple extends Phaser.GameObjects.Sprite {
       this.wall.grapple = null;
     }
 
-    this.scene.removeEntity(this);
+    if (this.scene) {
+      this.scene.removeEntity(this);
+    }
+
     super.destroy();
   }
 }

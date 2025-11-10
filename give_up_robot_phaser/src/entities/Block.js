@@ -118,7 +118,8 @@ export default class Block {
 
   checkPlayerOnTop() {
     if (!this.player) return false;
-    return this.checkCollision(this.player.x, this.player.y - 1, 8, 10);
+    // Check if block at y-1 would collide with player (player is on top)
+    return this.checkPlayerCollision(null, this.y - 1);
   }
 
   checkPlayerCollision(newX = null, newY = null) {

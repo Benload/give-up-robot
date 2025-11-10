@@ -71,6 +71,8 @@ export default class PreloadScene extends Phaser.Scene {
     this.load.audio('snd_drop', 'assets/sounds/Assets_SndDrop.mp3');
     this.load.audio('snd_fall', 'assets/sounds/Assets_SndFall.mp3');
     this.load.audio('snd_end', 'assets/sounds/Assets_SndEnd.mp3');
+    this.load.audio('snd_shake', 'assets/sounds/Assets_SndShake.mp3');
+    this.load.audio('snd_start', 'assets/sounds/Assets_SndStart.mp3');
     this.load.audio('mus_menu', 'assets/sounds/Assets_MusMenu.mp3');
     this.load.audio('mus_game', 'assets/sounds/Assets_MusGame.mp3');
     this.load.audio('mus_intro', 'assets/sounds/Assets_MusIntro.mp3');

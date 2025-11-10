@@ -82,6 +82,7 @@ export default class FallingPlat extends Block {
       // Check if should start
       const onTop = this.player && this.checkPlayerOnTop();
       if (this.grapple || onTop) {
+        this.scene.sound.play('snd_shake');
         this.scene.screenShake(10, 1);
         this.createParticleBurst();
         this.started = true;

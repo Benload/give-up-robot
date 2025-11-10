@@ -230,12 +230,13 @@ export default class LevelScene extends Phaser.Scene {
       this.player.update(this.cursors, this.jumpKeys, this.grappleKeys);
     }
 
-    // Update entities
-    this.entities.forEach(entity => {
-      if (entity.active !== false) {
+    // Update entities (iterate backwards for safe removal)
+    for (let i = this.entities.length - 1; i >= 0; i--) {
+      const entity = this.entities[i];
+      if (entity && entity.active !== false && entity.scene) {
         entity.update(this.cursors);
       }
-    });
+    }
 
     // Update blocks
     this.blocks.forEach(block => {

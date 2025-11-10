@@ -84,6 +84,7 @@ export default class MovingPlat extends Block {
         this.dontStart = false;
         this.shaking = true;
         this.shakeTimer = 20;
+        this.scene.sound.play('snd_start');
         this.scene.screenShake(10, 1);
         this.createParticleBurst();
       }
