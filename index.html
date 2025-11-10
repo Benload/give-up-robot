@@ -1,28 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Give Up Robot</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background: #000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        #game-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-    </style>
-  <script type="module" crossorigin src="./assets/index-Dz0qFQKK.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Give Up Robot</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-dark: #050019;
+      --bg-accent: #140632;
+      --card: rgba(16, 24, 40, 0.75);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #ff8e29;
+      --accent-strong: #ff2fb9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(255, 47, 185, 0.12), transparent 45%),
+        radial-gradient(circle at 20% 20%, rgba(255, 142, 41, 0.2), transparent 30%),
+        linear-gradient(135deg, var(--bg-accent) 0%, var(--bg-dark) 55%, #030712 100%);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 2rem 1.5rem 3rem;
+    }
+
+    .page {
+      width: min(1200px, 100%);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .info-column {
+      flex: 1 1 260px;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 25px 80px rgba(3, 7, 18, 0.65);
+    }
+
+    .info-card h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .info-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+
+    .info-card li {
+      margin-bottom: 0.75rem;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .game-shell {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .game-frame {
+      width: 640px;
+      height: 480px;
+      padding: 18px;
+      border-radius: 28px;
+      background: radial-gradient(circle at top left, rgba(255, 142, 41, 0.2), rgba(8, 11, 30, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 35px 70px rgba(3, 7, 18, 0.75),
+        inset 0 0 35px rgba(255, 47, 185, 0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #game-container {
+      width: 640px;
+      height: 480px;
+      background: #050505;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #game-container canvas {
+      width: 640px !important;
+      height: 480px !important;
+      image-rendering: pixelated;
+      display: block;
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/index-B0I7RZxI.js"></script>
 </head>
 <body>
-    <div id="game-container"></div>
+  <div class="page">
+    <header>
+      <h1>Give Up Robot</h1>
+      <p>La clásica aventura arcade reimaginada en Phaser 3</p>
+    </header>
+
+    <main>
+      <section class="info-column">
+        <article class="info-card">
+          <h2>Controles</h2>
+          <ul>
+            <li>Move: ← →</li>
+            <li>Jump: X / S / ↑</li>
+            <li>Hook: Z / A</li>
+            <li>Rope: ↑ ↓ para ajustar</li>
+            <li>Enter: avanzar menús</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h2>Objetivo</h2>
+          <p>Navega cada nivel, esquiva trampas eléctricas y domina el gancho para alcanzar la meta sin rendirte.</p>
+        </article>
+      </section>
+
+      <section class="game-shell">
+        <div class="game-frame">
+          <div id="game-container"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
 </body>
 </html>
